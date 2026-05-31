@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette */
+  --color-cream: #faf3ee;
+  --color-cream-deep: #f3e7dd;
+  --color-maroon: #8b1a2f;
+  --color-maroon-dark: #6f1525;
+  --color-maroon-light: #a8324a;
+  --color-gold: #c9a84c;
+  --color-gold-soft: #d8bd6e;
+  --color-ink: #2a2024;
+  --color-ink-soft: #6b5b60;
+
+  /* Type */
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii */
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* The app lives in a phone-shaped frame, centered on desktop. */
+.app-frame {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  min-height: 100dvh;
+  background-color: var(--color-cream);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 520px) {
+  body {
+    background:
+      radial-gradient(120% 120% at 50% 0%, #efe1d5 0%, var(--color-cream) 55%);
+  }
+  .app-frame {
+    min-height: 100dvh;
+    box-shadow: 0 30px 80px -30px rgba(74, 20, 33, 0.35);
+  }
+}
+
+/* Gold small-caps label, used for EST. and category tags */
+.eyebrow {
+  font-family: var(--font-sans);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 600;
+  font-size: 0.7rem;
+}
+
+/* Animated dashed body silhouette */
+@keyframes silhouette-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.silhouette-stroke {
+  stroke-dasharray: 10 9;
+  animation: silhouette-pulse 2.4s ease-in-out infinite,
+    silhouette-dash 18s linear infinite;
+}
+
+@keyframes silhouette-dash {
+  to {
+    stroke-dashoffset: -400;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 1.1s linear infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease both;
+}
+
+/* Hide scrollbars on the gallery rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
